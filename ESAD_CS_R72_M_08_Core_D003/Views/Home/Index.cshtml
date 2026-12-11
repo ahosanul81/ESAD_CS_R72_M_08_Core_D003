@@ -1,0 +1,51 @@
+﻿@model BatchViewModel
+@{
+}
+<div class="row">
+    <div class="col-6 mx-auto">
+        <a href="@Url.Action("Create", "Batch")" class="btn btn-secondary">Add Batch</a>
+        <a href="@Url.Action("Create", "Trainee")" class="btn btn-info">Add Trainee</a>
+    </div>
+</div>
+<div class="row">
+    <div class="col-6 mx-auto">
+        <form class="form-control">
+            <div class="d-flex gap-2">
+                <select class="form-select" asp-for="SelectedBatch" asp-items="@(new SelectList(Model.Batches, "BatchId", "BatchCode"))">
+                    <option value="" selected>-- Select a Batch --</option>
+                </select>
+                <button type="submit" class="btn btn-outline-primary">Show</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+@if (Model.Trainees != null)
+{
+    <div class="row">
+        <div class="col-8 mx-auto">
+            <table class="table table-striped">
+                <tr>
+                    <th>TraineeName</th>
+                    <th>TraineeContact</th>
+                    <th>TraineeEmail</th>
+                    <th>BatchId</th>
+                </tr>
+                <tr>
+                    @if (Model.Trainees != null)
+                    {
+                        foreach (var i in Model.Trainees)
+                        {
+                            <td>@i.TraineeName</td>
+                            <td>@i.TraineeContact</td>
+                            <td>@i.TraineeEmail</td>
+                            <td>@i.BatchId</td>
+                        }
+                    }
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+}
+

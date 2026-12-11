@@ -1,0 +1,56 @@
+﻿
+@model Trainee
+
+<div class="row">
+    <div class="col-8 mx-auto">
+        <h3 class="display-4">Add New Trainee</h3>
+
+        <form asp-action="Create" asp-controller="Trainee" method="post" class="my-3">
+
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label asp-for="TraineeName" class="form-label"></label>
+                <input type="text" asp-for="TraineeName" class="form-control" />
+                <span asp-validation-for="TraineeName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TraineeContact" class="form-label"></label>
+                <input type="text" asp-for="TraineeContact" class="form-control" />
+                <span asp-validation-for="TraineeContact" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TraineeEmail" class="form-label"></label>
+                <input type="email" asp-for="TraineeEmail" class="form-control" />
+                <span asp-validation-for="TraineeEmail" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BatchId" class="form-label">Batch</label>
+
+                <select asp-for="BatchId"
+                        asp-items="@(new SelectList(ViewBag.Batches, "BatchId", "BatchCode"))"
+                        class="form-select">
+                    <option value="">-- Select a Batch --</option>
+                </select>
+
+                <span asp-validation-for="BatchId" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Save Trainee
+                </button>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
