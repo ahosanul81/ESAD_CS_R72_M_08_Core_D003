@@ -3,4 +3,6 @@ ESAD_CS_R72_M_08_Core_D001.slnx
 **/bin/
 **/obj/
 
+wwwroot/
+
 dependencies/
